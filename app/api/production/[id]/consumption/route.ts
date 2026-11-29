@@ -3,6 +3,7 @@ import { getSessionUser } from '@/lib/auth/session';
 import {
   getBatchConsumption,
   createBatchConsumption,
+  ConsumptionValidationError,
 } from '@/features/production/services/consumption.service';
 import { createConsumptionSchema } from '@/features/production/schemas/consumption.schema';
 
@@ -45,9 +46,11 @@ export async function POST(
   } catch (error: any) {
     console.error('[POST /api/production/[id]/consumption]', error);
     const isZodError = error?.name === 'ZodError';
+    const isValidationError = error instanceof ConsumptionValidationError;
+    const status = isZodError || isValidationError ? 400 : 500;
     return NextResponse.json(
       { error: isZodError ? error.issues[0]?.message : (error.message ?? 'Internal server error') },
-      { status: isZodError ? 400 : 500 }
+      { status }
     );
   }
 }

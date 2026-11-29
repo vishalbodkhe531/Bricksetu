@@ -59,4 +59,13 @@ export const queryKeys = {
     all: ['dashboard'] as const,
     summary: (orgId: string) => [...queryKeys.dashboard.all, 'summary', orgId] as const,
   },
+
+  materials: {
+    all: ['materials'] as const,
+    catalogueSummary: (orgId: string) =>
+      ['materials', 'catalogue-summary', orgId] as const,
+    recentLots: (materialId: string) =>
+      ['materials', 'recent-lots', materialId] as const,
+  },
 } as const;
+

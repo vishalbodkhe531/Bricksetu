@@ -161,3 +161,30 @@ export interface ProductionAnalytics {
   stage_distribution: Record<BatchStage, number>;
 }
 
+/** Material catalogue item for the consumption selector */
+export interface CatalogueSummaryItem {
+  id: string;
+  name: string;
+  code: string;
+  unit: string;
+  total_available: number;
+  total_consumed: number;
+  active_lots_count: number;
+}
+
+/** Recent lot or purchase entry for cascaded selection */
+export interface RecentLotItem {
+  id: string;
+  lot_id?: string | null;
+  purchase_id?: string | null;
+  lot_number: string;
+  received_date: string;
+  initial_quantity: number;
+  available_quantity: number;
+  unit_cost_paise: number;
+  total_amount_paise?: number;
+  purchase_number: string | null;
+  supplier_name: string | null;
+  supplier_phone?: string | null;
+}
+
