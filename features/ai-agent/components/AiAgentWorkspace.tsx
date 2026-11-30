@@ -2,8 +2,10 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import {
+  AlertTriangle,
   ArrowDown,
   History,
+  Lock,
   PanelLeftClose,
   PanelLeftOpen,
   Plus,
@@ -11,6 +13,7 @@ import {
 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+import { usePermissions } from "@/features/auth/hooks/usePermissions";
 import { useAiAgent } from "../hooks/useAiAgent";
 import { AiChatComposer } from "./AiChatComposer";
 import { AiConversationSidebar } from "./AiConversationSidebar";
@@ -18,7 +21,18 @@ import { AiDomainFilterBar } from "./AiDomainFilterBar";
 import { AiMessageBubble, AiThinkingIndicator } from "./AiMessageBubble";
 import { AiWelcomeState } from "./AiWelcomeState";
 
-export function AiAgentWorkspace() {
+interface AiAgentWorkspaceProps {
+  initialIsAdmin?: boolean;
+}
+
+export function AiAgentWorkspace({
+  initialIsAdmin = true,
+}: AiAgentWorkspaceProps) {
+  const { profile, roleUpper } = usePermissions();
+  const isAdmin = profile?.role
+    ? roleUpper === "ADMIN" || roleUpper === "OWNER"
+    : initialIsAdmin;
+
   const {
     conversations,
     activeConversation,
@@ -27,6 +41,8 @@ export function AiAgentWorkspace() {
     searchQuery,
     setSearchQuery,
     isGenerating,
+    isSyncing,
+    agentStatus,
     thinkingStep,
     selectConversation,
     createNewChat,
@@ -36,6 +52,7 @@ export function AiAgentWorkspace() {
     stopGenerating,
     regenerateLastResponse,
     setMessageFeedback,
+    syncKnowledgeIndex,
   } = useAiAgent();
 
   const [desktopSidebarOpen, setDesktopSidebarOpen] = useState(true);
@@ -66,7 +83,26 @@ export function AiAgentWorkspace() {
     el.scrollTo({ top: el.scrollHeight, behavior: "smooth" });
   }
 
-  // Find index of the latest assistant message for showing Regenerate & Follow-ups
+  if (!isAdmin) {
+    return (
+      <div className="mx-auto max-w-lg py-16">
+        <div className="rounded-2xl border border-border bg-card p-6 text-center shadow-xs space-y-3">
+          <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl bg-destructive/10 text-destructive">
+            <Lock className="h-6 w-6" />
+          </div>
+          <h2 className="text-lg font-bold text-foreground">
+            Admin Access Required
+          </h2>
+          <p className="text-xs text-muted-foreground leading-relaxed">
+            The BrickSetu AI Agent has access to organization-wide financial,
+            worker wage, and operational insights and is restricted to Admin
+            accounts.
+          </p>
+        </div>
+      </div>
+    );
+  }
+
   let latestAssistantId: string | null = null;
   for (let i = messages.length - 1; i >= 0; i -= 1) {
     if (messages[i].role === "assistant") {
@@ -74,6 +110,8 @@ export function AiAgentWorkspace() {
       break;
     }
   }
+
+  const isConfigured = agentStatus?.configured ?? false;
 
   return (
     <div className="flex flex-col gap-3 h-[calc(100vh-6.25rem)] min-h-[540px]">
@@ -84,7 +122,7 @@ export function AiAgentWorkspace() {
             <Sparkles className="h-5 w-5 sm:h-6 sm:w-6 text-primary" />
             BrickSetu AI Agent
             <Badge variant="info" className="text-[10px] font-semibold">
-              RAG + Pinecone UI
+              Gemini + Pinecone RAG
             </Badge>
           </h1>
           <p className="text-xs text-muted-foreground mt-0.5">
@@ -117,6 +155,30 @@ export function AiAgentWorkspace() {
         </div>
       </div>
 
+      {/* Setup Banner when API keys are not yet added to .env */}
+      {agentStatus && !agentStatus.configured && (
+        <div className="flex items-start gap-2.5 rounded-xl border border-warning/40 bg-warning/10 px-3.5 py-2.5 text-xs text-foreground shrink-0">
+          <AlertTriangle className="h-4 w-4 text-warning shrink-0 mt-0.5" />
+          <div className="space-y-0.5">
+            <p className="font-bold">
+              API Keys Required to Activate Live AI Queries
+            </p>
+            <p className="text-[11px] text-muted-foreground">
+              Add{" "}
+              <code className="font-mono text-foreground">
+                {agentStatus.missingKeys.join(", ")}
+              </code>{" "}
+              to your <code className="font-mono text-foreground">.env</code>{" "}
+              file and restart the server, then click{" "}
+              <span className="font-semibold text-foreground">
+                Sync Knowledge Index
+              </span>
+              .
+            </p>
+          </div>
+        </div>
+      )}
+
       {/* Main Split Chat Container */}
       <div className="relative flex flex-1 min-h-0 overflow-hidden rounded-xl border border-border bg-card shadow-xs">
         {/* Desktop Conversation History Sidebar */}
@@ -126,11 +188,14 @@ export function AiAgentWorkspace() {
               conversations={conversations}
               activeConversationId={activeConversation?.id}
               searchQuery={searchQuery}
+              agentStatus={agentStatus}
+              isSyncing={isSyncing}
               onSearchChange={setSearchQuery}
               onSelectConversation={selectConversation}
               onNewChat={() => createNewChat(activeDomain)}
               onDeleteConversation={deleteConversation}
               onTogglePin={togglePinConversation}
+              onSyncIndex={() => syncKnowledgeIndex("all")}
             />
           </aside>
         )}
@@ -147,11 +212,14 @@ export function AiAgentWorkspace() {
                 conversations={conversations}
                 activeConversationId={activeConversation?.id}
                 searchQuery={searchQuery}
+                agentStatus={agentStatus}
+                isSyncing={isSyncing}
                 onSearchChange={setSearchQuery}
                 onSelectConversation={selectConversation}
                 onNewChat={() => createNewChat(activeDomain)}
                 onDeleteConversation={deleteConversation}
                 onTogglePin={togglePinConversation}
+                onSyncIndex={() => syncKnowledgeIndex("all")}
                 onCloseMobile={() => setMobileHistoryOpen(false)}
               />
             </div>
@@ -185,8 +253,11 @@ export function AiAgentWorkspace() {
                 </span>
               </div>
 
-              <Badge variant="warning" className="text-[10px] shrink-0">
-                Frontend Preview
+              <Badge
+                variant={isConfigured ? "success" : "warning"}
+                className="text-[10px] shrink-0"
+              >
+                {isConfigured ? "Live RAG Active" : "Keys Pending"}
               </Badge>
             </div>
 
@@ -243,6 +314,7 @@ export function AiAgentWorkspace() {
           <AiChatComposer
             activeDomain={activeDomain}
             isGenerating={isGenerating}
+            isConfigured={isConfigured}
             onSend={(text) => sendMessage(text)}
             onStop={stopGenerating}
           />
@@ -251,4 +323,3 @@ export function AiAgentWorkspace() {
     </div>
   );
 }
-

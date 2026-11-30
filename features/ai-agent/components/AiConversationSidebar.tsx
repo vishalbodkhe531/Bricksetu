@@ -6,6 +6,7 @@ import {
   MessageSquare,
   Pin,
   Plus,
+  RefreshCw,
   Search,
   Trash2,
   X,
@@ -16,17 +17,20 @@ import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { KNOWLEDGE_DOMAINS } from "../constants/ai-agent.constants";
 import { useIsClient } from "../hooks/useIsClient";
-import type { ChatConversation } from "../types/ai-agent.types";
+import type { AiAgentStatus, ChatConversation } from "../types/ai-agent.types";
 
 interface AiConversationSidebarProps {
   conversations: ChatConversation[];
   activeConversationId?: string;
   searchQuery: string;
+  agentStatus: AiAgentStatus | null;
+  isSyncing: boolean;
   onSearchChange: (value: string) => void;
   onSelectConversation: (id: string) => void;
   onNewChat: () => void;
   onDeleteConversation: (id: string) => void;
   onTogglePin: (id: string) => void;
+  onSyncIndex: () => void;
   onCloseMobile?: () => void;
 }
 
@@ -44,15 +48,19 @@ export function AiConversationSidebar({
   conversations,
   activeConversationId,
   searchQuery,
+  agentStatus,
+  isSyncing,
   onSearchChange,
   onSelectConversation,
   onNewChat,
   onDeleteConversation,
   onTogglePin,
+  onSyncIndex,
   onCloseMobile,
 }: AiConversationSidebarProps) {
   const isClient = useIsClient();
   const indexedModules = KNOWLEDGE_DOMAINS.filter((d) => d.id !== "all");
+  const isConfigured = agentStatus?.configured ?? false;
 
   return (
     <div className="flex h-full flex-col bg-card">
@@ -197,16 +205,37 @@ export function AiConversationSidebar({
               RAG Knowledge Index
             </span>
           </div>
-          <Badge variant="warning" className="text-[9px] px-1.5 py-0">
-            UI Ready
+          <Badge
+            variant={isConfigured ? "success" : "warning"}
+            className="text-[9px] px-1.5 py-0"
+          >
+            {isConfigured
+              ? `${agentStatus?.totalVectorCount ?? 0} vectors`
+              : "Setup Needed"}
           </Badge>
         </div>
 
         <p className="text-[10px] leading-snug text-muted-foreground">
-          Planned Pinecone namespaces for live kiln retrieval:
+          {agentStatus?.lastSync
+            ? `Last synced ${isClient ? formatRelativeTime(agentStatus.lastSync.syncedAt) : ""} (${agentStatus.lastSync.recordsIndexed} records)`
+            : "Sync BrickSetu records into Pinecone for semantic retrieval."}
         </p>
 
-        <div className="flex flex-wrap gap-1">
+        <Button
+          type="button"
+          variant="secondary"
+          size="sm"
+          disabled={!isConfigured || isSyncing}
+          onClick={onSyncIndex}
+          className="w-full h-7 text-[11px] rounded-lg"
+        >
+          <RefreshCw
+            className={cn("h-3 w-3", isSyncing && "animate-spin")}
+          />
+          {isSyncing ? "Syncing Pinecone..." : "Sync Knowledge Index"}
+        </Button>
+
+        <div className="flex flex-wrap gap-1 pt-0.5">
           {indexedModules.map((mod) => (
             <span
               key={mod.id}
@@ -221,4 +250,3 @@ export function AiConversationSidebar({
     </div>
   );
 }
-

@@ -1,0 +1,54 @@
+model ai_conversations {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  business_unit_id String         @db.Uuid
+  user_id          String         @db.Uuid
+  title            String         @db.VarChar(255)
+  domain           String         @default("all") @db.VarChar(50)
+  pinned           Boolean        @default(false)
+  created_at       DateTime       @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
+  updated_at       DateTime       @default(dbgenerated("clock_timestamp()")) @updatedAt @db.Timestamptz(6)
+
+  business_units   business_units @relation(fields: [business_unit_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users            users          @relation(fields: [user_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  messages         ai_messages[]
+
+  @@index([business_unit_id, user_id, updated_at(sort: Desc)], map: "idx_ai_conv_bu_user_updated")
+  @@schema("core")
+}
+
+model ai_messages {
+  id              String           @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  conversation_id String           @db.Uuid
+  role            String           @db.VarChar(20)
+  content         String
+  domain          String           @default("all") @db.VarChar(50)
+  status          String           @default("complete") @db.VarChar(20)
+  metrics         Json?
+  citations       Json?
+  follow_ups      Json?
+  feedback        String?          @db.VarChar(10)
+  created_at      DateTime         @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
+
+  conversation    ai_conversations @relation(fields: [conversation_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+
+  @@index([conversation_id, created_at], map: "idx_ai_msg_conv_created")
+  @@schema("core")
+}
+
+model ai_sync_logs {
+  id               String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  business_unit_id String         @db.Uuid
+  module           String         @db.VarChar(50)
+  records_indexed  Int            @default(0)
+  status           String         @default("SUCCESS") @db.VarChar(30)
+  error_message    String?
+  triggered_by     String?        @db.Uuid
+  synced_at        DateTime       @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
+
+  business_units   business_units @relation(fields: [business_unit_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
+  users            users?         @relation(fields: [triggered_by], references: [id], onDelete: SetNull, onUpdate: NoAction)
+
+  @@index([business_unit_id, synced_at(sort: Desc)], map: "idx_ai_sync_bu_synced")
+  @@schema("core")
+}
+

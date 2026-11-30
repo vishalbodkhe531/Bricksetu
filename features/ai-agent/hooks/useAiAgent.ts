@@ -1,12 +1,14 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { aiAgentApi } from "../api/ai-agent.api";
+import { toast } from "sonner";
+import { aiAgentApi, AiApiClientError } from "../api/ai-agent.api";
 import {
   INITIAL_CONVERSATIONS,
   RAG_THINKING_STEPS,
 } from "../constants/ai-agent.constants";
 import type {
+  AiAgentStatus,
   ChatConversation,
   ChatMessage,
   KnowledgeDomain,
@@ -53,15 +55,62 @@ export function useAiAgent() {
   const [activeDomain, setActiveDomain] = useState<KnowledgeDomain>("all");
   const [searchQuery, setSearchQuery] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isSyncing, setIsSyncing] = useState(false);
+  const [agentStatus, setAgentStatus] = useState<AiAgentStatus | null>(null);
+  const [storageReady, setStorageReady] = useState<boolean>(false);
   const [thinkingStepIndex, setThinkingStepIndex] = useState(0);
 
-  const hasLoadedStorageRef = useRef(false);
+  const hasLoadedRef = useRef(false);
   const abortControllerRef = useRef<AbortController | null>(null);
 
-  // Restore saved conversations after mount without blocking initial hydration
+  const refreshStatus = useCallback(async (signal?: AbortSignal) => {
+    try {
+      const status = await aiAgentApi.getStatus(signal);
+      setAgentStatus(status);
+    } catch {
+      // Ignore unauthorized/abort during unmount
+    }
+  }, []);
+
+  // Load status + persisted DB conversations (falling back to localStorage if DB tables not yet migrated)
   useEffect(() => {
-    const timer = window.setTimeout(() => {
-      hasLoadedStorageRef.current = true;
+    const controller = new AbortController();
+
+    async function bootstrap() {
+      try {
+        const [statusResult, convResult] = await Promise.allSettled([
+          aiAgentApi.getStatus(controller.signal),
+          aiAgentApi.listConversations(controller.signal),
+        ]);
+
+        if (controller.signal.aborted) return;
+
+        if (statusResult.status === "fulfilled") {
+          setAgentStatus(statusResult.value);
+        }
+
+        if (
+          convResult.status === "fulfilled" &&
+          convResult.value.storageReady
+        ) {
+          setStorageReady(true);
+          hasLoadedRef.current = true;
+          if (convResult.value.conversations.length > 0) {
+            setConversations(convResult.value.conversations);
+            setActiveConversationId(convResult.value.conversations[0].id);
+            setActiveDomain(convResult.value.conversations[0].domain ?? "all");
+          } else {
+            const empty = createEmptyConversation("all");
+            setConversations([empty]);
+            setActiveConversationId(empty.id);
+          }
+          return;
+        }
+      } catch {
+        // Fall through to localStorage fallback
+      }
+
+      hasLoadedRef.current = true;
       try {
         const raw = window.localStorage.getItem(STORAGE_KEY);
         if (raw) {
@@ -73,22 +122,26 @@ export function useAiAgent() {
           }
         }
       } catch {
-        // Ignore corrupt storage and keep default conversations
+        // Ignore corrupt localStorage
       }
-    }, 0);
+    }
 
-    return () => window.clearTimeout(timer);
+    bootstrap();
+
+    return () => {
+      controller.abort();
+    };
   }, []);
 
-  // Persist conversation updates once initial restore has run
+  // Local backup persistence when DB storage is not yet active
   useEffect(() => {
-    if (!hasLoadedStorageRef.current) return;
+    if (!hasLoadedRef.current || storageReady) return;
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(conversations));
     } catch {
       // Ignore quota errors
     }
-  }, [conversations]);
+  }, [conversations, storageReady]);
 
   // Cycle RAG thinking status messages while waiting for a response
   useEffect(() => {
@@ -96,7 +149,7 @@ export function useAiAgent() {
 
     const interval = window.setInterval(() => {
       setThinkingStepIndex((prev) => (prev + 1) % RAG_THINKING_STEPS.length);
-    }, 450);
+    }, 650);
 
     return () => window.clearInterval(interval);
   }, [isGenerating]);
@@ -149,17 +202,32 @@ export function useAiAgent() {
   );
 
   const createNewChat = useCallback(
-    (domain: KnowledgeDomain = activeDomain) => {
+    async (domain: KnowledgeDomain = activeDomain) => {
       if (isGenerating) {
         abortControllerRef.current?.abort();
         setIsGenerating(false);
       }
+
       const fresh = createEmptyConversation(domain);
       setConversations((prev) => [fresh, ...prev]);
       setActiveConversationId(fresh.id);
       setActiveDomain(domain);
+
+      if (storageReady) {
+        try {
+          const { conversation } = await aiAgentApi.createConversation(domain);
+          if (conversation) {
+            setConversations((prev) =>
+              prev.map((c) => (c.id === fresh.id ? conversation : c)),
+            );
+            setActiveConversationId(conversation.id);
+          }
+        } catch {
+          // Keep optimistic local conversation; /chat will persist it
+        }
+      }
     },
-    [activeDomain, isGenerating],
+    [activeDomain, isGenerating, storageReady],
   );
 
   const deleteConversation = useCallback(
@@ -178,15 +246,31 @@ export function useAiAgent() {
         }
         return remaining;
       });
+
+      if (storageReady) {
+        aiAgentApi.deleteConversation(id).catch(() => {});
+      }
     },
-    [activeConversationId],
+    [activeConversationId, storageReady],
   );
 
-  const togglePinConversation = useCallback((id: string) => {
-    setConversations((prev) =>
-      prev.map((c) => (c.id === id ? { ...c, pinned: !c.pinned } : c)),
-    );
-  }, []);
+  const togglePinConversation = useCallback(
+    (id: string) => {
+      const target = conversations.find((c) => c.id === id);
+      const nextPinned = !(target?.pinned ?? false);
+
+      setConversations((prev) =>
+        prev.map((c) => (c.id === id ? { ...c, pinned: nextPinned } : c)),
+      );
+
+      if (storageReady) {
+        aiAgentApi
+          .updateConversation(id, { pinned: nextPinned })
+          .catch(() => {});
+      }
+    },
+    [conversations, storageReady],
+  );
 
   const stopGenerating = useCallback(() => {
     abortControllerRef.current?.abort();
@@ -194,12 +278,34 @@ export function useAiAgent() {
     setIsGenerating(false);
   }, []);
 
+  const syncKnowledgeIndex = useCallback(
+    async (domain: KnowledgeDomain = "all") => {
+      if (isSyncing) return;
+      setIsSyncing(true);
+      try {
+        const result = await aiAgentApi.syncIndex(domain);
+        toast.success(
+          `Synced ${result.totalRecordsIndexed} kiln records to Pinecone`,
+        );
+        await refreshStatus();
+      } catch (error) {
+        const message =
+          error instanceof Error ? error.message : "Failed to sync index";
+        toast.error(message);
+      } finally {
+        setIsSyncing(false);
+      }
+    },
+    [isSyncing, refreshStatus],
+  );
+
   const runAssistantReply = useCallback(
     async (
       conversationId: string,
       promptText: string,
       domain: KnowledgeDomain,
       historyMessages: ChatMessage[],
+      optimisticUserMsgId: string,
     ) => {
       abortControllerRef.current?.abort();
       const controller = new AbortController();
@@ -221,8 +327,9 @@ export function useAiAgent() {
           controller.signal,
         );
 
+        const resolvedConvId = response.conversationId || conversationId;
         const assistantMessage: ChatMessage = {
-          id: createId("msg"),
+          id: response.assistantMessageId || createId("msg"),
           role: "assistant",
           content: response.content,
           createdAt: new Date().toISOString(),
@@ -235,26 +342,45 @@ export function useAiAgent() {
         };
 
         setConversations((prev) =>
-          prev.map((conv) =>
-            conv.id === conversationId
-              ? {
-                  ...conv,
-                  updatedAt: assistantMessage.createdAt,
-                  messages: [...conv.messages, assistantMessage],
-                }
-              : conv,
-          ),
+          prev.map((conv) => {
+            if (conv.id !== conversationId) return conv;
+            const updatedMessages = conv.messages.map((m) =>
+              m.id === optimisticUserMsgId && response.userMessageId
+                ? { ...m, id: response.userMessageId }
+                : m,
+            );
+            return {
+              ...conv,
+              id: resolvedConvId,
+              updatedAt: assistantMessage.createdAt,
+              messages: [...updatedMessages, assistantMessage],
+            };
+          }),
         );
+
+        if (resolvedConvId !== conversationId) {
+          setActiveConversationId((curr) =>
+            curr === conversationId ? resolvedConvId : curr,
+          );
+        }
       } catch (error) {
         if (error instanceof DOMException && error.name === "AbortError") {
           return;
         }
 
+        let errorText =
+          "Unable to retrieve an answer right now. Please try your question again.";
+
+        if (error instanceof AiApiClientError) {
+          errorText = error.message;
+        } else if (error instanceof Error && error.message) {
+          errorText = error.message;
+        }
+
         const errorMessage: ChatMessage = {
           id: createId("msg"),
           role: "assistant",
-          content:
-            "Unable to retrieve an answer right now. Please try your question again.",
+          content: errorText,
           createdAt: new Date().toISOString(),
           domain,
           status: "error",
@@ -328,6 +454,7 @@ export function useAiAgent() {
         trimmed,
         targetDomain,
         targetConv.messages,
+        userMessage.id,
       );
     },
     [activeConversation, activeDomain, isGenerating, runAssistantReply],
@@ -338,7 +465,6 @@ export function useAiAgent() {
     const messages = activeConversation.messages;
     if (messages.length === 0) return;
 
-    // Find the last user message and truncate any assistant reply after it
     let lastUserIndex = -1;
     for (let i = messages.length - 1; i >= 0; i -= 1) {
       if (messages[i].role === "user") {
@@ -362,12 +488,19 @@ export function useAiAgent() {
       lastUserMessage.content,
       lastUserMessage.domain,
       keptMessages.slice(0, -1),
+      lastUserMessage.id,
     );
   }, [activeConversation, isGenerating, runAssistantReply]);
 
   const setMessageFeedback = useCallback(
     (messageId: string, feedback: MessageFeedback) => {
       if (!activeConversation) return;
+      const targetMsg = activeConversation.messages.find(
+        (m) => m.id === messageId,
+      );
+      const nextFeedback =
+        targetMsg?.feedback === feedback ? null : feedback;
+
       setConversations((prev) =>
         prev.map((conv) =>
           conv.id === activeConversation.id
@@ -375,18 +508,19 @@ export function useAiAgent() {
                 ...conv,
                 messages: conv.messages.map((msg) =>
                   msg.id === messageId
-                    ? {
-                        ...msg,
-                        feedback: msg.feedback === feedback ? null : feedback,
-                      }
+                    ? { ...msg, feedback: nextFeedback }
                     : msg,
                 ),
               }
             : conv,
         ),
       );
+
+      if (storageReady) {
+        aiAgentApi.setMessageFeedback(messageId, nextFeedback).catch(() => {});
+      }
     },
-    [activeConversation],
+    [activeConversation, storageReady],
   );
 
   return {
@@ -398,6 +532,8 @@ export function useAiAgent() {
     searchQuery,
     setSearchQuery,
     isGenerating,
+    isSyncing,
+    agentStatus,
     thinkingStep: RAG_THINKING_STEPS[thinkingStepIndex],
     selectConversation,
     createNewChat,
@@ -407,6 +543,6 @@ export function useAiAgent() {
     stopGenerating,
     regenerateLastResponse,
     setMessageFeedback,
+    syncKnowledgeIndex,
   };
 }
-

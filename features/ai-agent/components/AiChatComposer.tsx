@@ -10,6 +10,7 @@ import type { KnowledgeDomain } from "../types/ai-agent.types";
 interface AiChatComposerProps {
   activeDomain: KnowledgeDomain;
   isGenerating: boolean;
+  isConfigured?: boolean;
   onSend: (message: string) => void;
   onStop: () => void;
 }
@@ -17,6 +18,7 @@ interface AiChatComposerProps {
 export function AiChatComposer({
   activeDomain,
   isGenerating,
+  isConfigured = true,
   onSend,
   onStop,
 }: AiChatComposerProps) {
@@ -104,8 +106,9 @@ export function AiChatComposer({
         </div>
 
         <p className="text-center text-[10px] text-muted-foreground">
-          Frontend Preview Mode — Ready to connect with BrickSetu RAG + Pinecone
-          knowledge pipelines.
+          {isConfigured
+            ? "Grounded on live BrickSetu records via Gemini & Pinecone RAG."
+            : "Configure GEMINI_API_KEY, PINECONE_API_KEY & PINECONE_INDEX_NAME in .env to enable live AI responses."}
         </p>
       </div>
     </div>

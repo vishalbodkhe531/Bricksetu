@@ -73,5 +73,31 @@ export interface RagQueryResponse {
   metrics?: ChatMetricHighlight[];
   citations?: CitationSource[];
   followUps?: string[];
+  conversationId?: string;
+  userMessageId?: string;
+  assistantMessageId?: string;
 }
+
+export interface AiAgentStatus {
+  configured: boolean;
+  missingKeys: string[];
+  chatModel: string;
+  embeddingModel: string;
+  embeddingDimension: number;
+  indexName: string | null;
+  totalVectorCount: number;
+  lastSync: {
+    module: string;
+    recordsIndexed: number;
+    syncedAt: string;
+    status: string;
+  } | null;
+}
+
+export interface AiSyncResult {
+  totalRecordsIndexed: number;
+  byModule: Record<Exclude<KnowledgeDomain, "all">, number>;
+  syncedAt: string;
+}
+
 
