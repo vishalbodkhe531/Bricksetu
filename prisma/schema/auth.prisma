@@ -43,6 +43,8 @@ model users {
   trips                                      trips[]
   rate_history                               rate_history[]
   weekly_payments                            weekly_payments[]
+  ai_conversations                           ai_conversations[]
+  ai_sync_logs                               ai_sync_logs[]
 
   @@index([business_unit_id], map: "idx_users_business_unit")
   @@schema("app_auth")

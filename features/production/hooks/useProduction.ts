@@ -115,9 +115,30 @@ export function useCreateBatchConsumption(batchId: string, orgId: string) {
       qc.invalidateQueries({ queryKey: queryKeys.production.detail(batchId) });
       qc.invalidateQueries({ queryKey: queryKeys.production.consumption(batchId) });
       qc.invalidateQueries({ queryKey: queryKeys.inventory.all });
+      qc.invalidateQueries({ queryKey: ['materials'] });
+      qc.invalidateQueries({ queryKey: queryKeys.materials.catalogueSummary(orgId) });
     },
   });
 }
+
+export function useCatalogueSummary(orgId: string, enabled = true) {
+  return useQuery({
+    queryKey: queryKeys.materials.catalogueSummary(orgId || 'current'),
+    queryFn: () => productionApi.getCatalogueSummary(),
+    staleTime: 0,
+    enabled,
+  });
+}
+
+export function useRecentLots(materialId: string | null, orgId: string) {
+  return useQuery({
+    queryKey: materialId ? queryKeys.materials.recentLots(materialId) : ['materials', 'recent-lots', 'none'],
+    queryFn: () => productionApi.getRecentLots(materialId!),
+    staleTime: 0,
+    enabled: !!materialId,
+  });
+}
+
 
 export function useBatchMouldingLogs(batchId: string, orgId: string) {
   return useQuery({

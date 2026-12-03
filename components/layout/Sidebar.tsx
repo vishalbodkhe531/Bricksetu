@@ -15,10 +15,12 @@ import {
   FileText,
   Settings,
   Flame,
+  Sparkles,
 } from "lucide-react";
 
 export const navItems = [
   { name: "Dashboard", href: "/dashboard", icon: LayoutDashboard },
+  { name: "AI Agent", href: "/ai-agent", icon: Sparkles },
   { name: "Workers & Wages", href: "/workers", icon: Users },
   { name: "Production (भट्टी)", href: "/production", icon: Factory },
   { name: "Materials & Purchases", href: "/materials", icon: Package },

@@ -68,6 +68,8 @@ model business_units {
   daily_work_logs    daily_work_logs[]
   work_unit_conversions work_unit_conversions[]
   weekly_payments    weekly_payments[]
+  ai_conversations   ai_conversations[]
+  ai_sync_logs       ai_sync_logs[]
 
   @@schema("core")
 }

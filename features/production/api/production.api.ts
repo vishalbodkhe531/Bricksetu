@@ -11,6 +11,8 @@ import type {
   BrickType,
   BrickGrade,
   ProductionAnalytics,
+  CatalogueSummaryItem,
+  RecentLotItem,
 } from '../types/production.types';
 import type { CreateBatchInput, UpdateBatchInput } from '../schemas/batch.schema';
 import type { StageTransitionInput } from '../schemas/stage-transition.schema';
@@ -77,4 +79,12 @@ export const productionApi = {
   listBrickGrades: () => api.get<BrickGrade[]>('/production/brick-grades').then((r) => r.data),
 
   getAnalytics: () => api.get<ProductionAnalytics>('/production/analytics').then((r) => r.data),
+
+  // Material Selector
+  getCatalogueSummary: () =>
+    api.get<CatalogueSummaryItem[]>('/materials/catalogue-summary').then((r) => r.data),
+
+  getRecentLots: (materialId: string) =>
+    api.get<RecentLotItem[]>(`/materials/${materialId}/recent-lots`).then((r) => r.data),
 };
+
