@@ -63,6 +63,7 @@ model business_units {
   batches            batches[]
   records            records[]
   trips              trips[]
+  brick_deliveries   brick_deliveries[]
   vehicles           vehicles[]
   profiles           profiles[]
   daily_work_logs    daily_work_logs[]

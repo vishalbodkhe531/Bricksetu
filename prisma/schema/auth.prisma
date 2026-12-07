@@ -41,6 +41,7 @@ model users {
   stage_transitions                          stage_transitions[]
   records                                    records[]
   trips                                      trips[]
+  brick_deliveries                           brick_deliveries[]
   rate_history                               rate_history[]
   weekly_payments                            weekly_payments[]
   ai_conversations                           ai_conversations[]
