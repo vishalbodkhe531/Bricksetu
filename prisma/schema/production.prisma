@@ -27,6 +27,7 @@ model batches {
   daily_work_logs     daily_work_logs[]
   stage_transitions   stage_transitions[]
   trips               trips[]
+  brick_deliveries    brick_deliveries[]
 
   @@unique([business_unit_id, batch_number], map: "unique_batch_number")
   @@index([business_unit_id], map: "idx_batches_bu")

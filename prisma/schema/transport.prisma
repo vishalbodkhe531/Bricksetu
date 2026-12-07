@@ -23,17 +23,57 @@ model trips {
 }
 
 model vehicles {
-  id                  String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  business_unit_id    String         @db.Uuid
-  registration_number String         @db.VarChar(50)
-  driver_name         String?        @db.VarChar(255)
+  id                  String             @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  business_unit_id    String             @db.Uuid
+  registration_number String             @db.VarChar(50)
+  driver_name         String?            @db.VarChar(255)
   capacity_details    String?
-  is_active           Boolean        @default(true)
-  created_at          DateTime       @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
+  is_active           Boolean            @default(true)
+  created_at          DateTime           @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
   records             records[]
   trips               trips[]
-  business_units      business_units @relation(fields: [business_unit_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  brick_deliveries    brick_deliveries[]
+  business_units      business_units     @relation(fields: [business_unit_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([business_unit_id, registration_number], map: "unique_vehicle_reg")
+  @@schema("transport")
+}
+
+model brick_deliveries {
+  id                      String         @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
+  business_unit_id        String         @db.Uuid
+  delivery_number         String         @db.VarChar(100)
+  delivery_date           DateTime       @db.Date
+  batch_id                String         @db.Uuid
+  transport_mode          String         @db.VarChar(30)
+  vehicle_id              String?        @db.Uuid
+  customer_vehicle_number String?        @db.VarChar(50)
+  driver_name             String?        @db.VarChar(255)
+  driver_rate_paise       BigInt         @default(0)
+  customer_name           String         @db.VarChar(255)
+  customer_phone          String?        @db.VarChar(20)
+  delivery_address        String
+  total_bricks            Int
+  rate_unit               String         @default("PER_1000") @db.VarChar(20)
+  decided_rate_paise      BigInt
+  decided_amount_paise    BigInt
+  advance_amount_paise    BigInt         @default(0)
+  received_amount_paise   BigInt         @default(0)
+  payment_mode            String?        @db.VarChar(30)
+  payment_reference       String?        @db.VarChar(100)
+  advance_payment_id      String?        @db.Uuid
+  status                  String         @default("DISPATCHED") @db.VarChar(30)
+  notes                   String?
+  created_at              DateTime       @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
+  created_by              String?        @db.Uuid
+  updated_at              DateTime       @default(dbgenerated("clock_timestamp()")) @db.Timestamptz(6)
+  business_units          business_units @relation(fields: [business_unit_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  batches                 batches        @relation(fields: [batch_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  vehicles                vehicles?      @relation(fields: [vehicle_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  users                   users?         @relation(fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
+
+  @@unique([business_unit_id, delivery_number], map: "unique_brick_delivery_number")
+  @@index([business_unit_id, delivery_date(sort: Desc)], map: "idx_brick_deliveries_bu_date")
+  @@index([batch_id], map: "idx_brick_deliveries_batch")
   @@schema("transport")
 }

@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="1230" viewBox="0 0 1900 1230" font-family="Comic Relief" xmlns:c2pa="http://c2pa.org/manifest">
+<rect width="100%" height="100%" fill="#111111"/>
+<defs><marker id="w" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#f1f1f1" stroke-width="1.8"/></marker><marker id="g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#7ee2a8" stroke-width="1.8"/></marker><marker id="y" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#ffd166" stroke-width="1.8"/></marker><marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="13" markerHeight="13" markerUnits="userSpaceOnUse" orient="auto"><path d="M1,1 L9,5 L1,9" fill="none" stroke="#8ecbff" stroke-width="1.8"/></marker></defs>
+<text x="40" y="48.0" font-size="28" fill="#7ee2a8" text-anchor="start" font-weight="bold">FLOW 1 : SYNC / INDEXING</text>
+<text x="40" y="80.0" font-size="19" fill="#7ee2a8" text-anchor="start" font-weight="normal">Runs ONLY when admin clicks "Sync Knowledge Index" (not on every question)</text>
+<rect x="40" y="150" width="230" height="80" rx="40" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="155.0" y="183.82500000000002" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Admin clicks</text>
+<text x="155.0" y="209.47500000000002" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">"Sync Knowledge Index"</text>
+<polyline points="270,190 358,190" fill="none" stroke="#7ee2a8" stroke-width="2.2" marker-end="url(#g)"/>
+<ellipse cx="470" cy="190" rx="110" ry="55" fill="none" stroke="#7ee2a8" stroke-width="2.4"/>
+<text x="470" y="184.0" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Backend</text>
+<text x="470" y="209.65" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">/sync</text>
+<polyline points="580,190 668,190" fill="none" stroke="#7ee2a8" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="624" y="178.0" font-size="16" fill="#7ee2a8" text-anchor="middle" font-weight="normal">read</text>
+<rect x="670" y="150" width="210" height="80" rx="40" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="775.0" y="183.82500000000002" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">PostgreSQL</text>
+<text x="775.0" y="209.47500000000002" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">business data</text>
+<polyline points="880,190 958,190" fill="none" stroke="#7ee2a8" stroke-width="2.2" marker-end="url(#g)"/>
+<rect x="960" y="130" width="260" height="120" rx="8" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<ellipse cx="1020" cy="165" rx="25" ry="17" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+<ellipse cx="1020" cy="215" rx="25" ry="17" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+<ellipse cx="1090" cy="165" rx="25" ry="17" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+<ellipse cx="1090" cy="215" rx="25" ry="17" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+<ellipse cx="1160" cy="165" rx="25" ry="17" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+<ellipse cx="1160" cy="215" rx="25" ry="17" fill="none" stroke="#f1f1f1" stroke-width="2"/>
+<text x="1090" y="280.0" font-size="17" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Text chunks (1 record = 1 chunk)</text>
+<text x="1090" y="302.95" font-size="17" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Worker, Batch, Inventory, Sales,</text>
+<text x="1090" y="325.9" font-size="17" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Payment, Transport</text>
+<polyline points="1220,190 1550,190 1550,364" fill="none" stroke="#7ee2a8" stroke-width="2.2" marker-end="url(#g)"/>
+<text x="1385" y="150.0" font-size="17" fill="#7ee2a8" text-anchor="middle" font-weight="normal">upsert (same ID = overwrite)</text>
+<text x="1385" y="172.95" font-size="17" fill="#7ee2a8" text-anchor="middle" font-weight="normal">Pinecone creates the embedding</text>
+<circle cx="1550" cy="480" r="112" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<polyline points="1550,480 1645,480" fill="none" stroke="#f1f1f1" stroke-width="2.2" marker-end="url(#w)"/>
+<polyline points="1550,480 1455,480" fill="none" stroke="#f1f1f1" stroke-width="2.2" marker-end="url(#w)"/>
+<polyline points="1550,480 1550,385" fill="none" stroke="#f1f1f1" stroke-width="2.2" marker-end="url(#w)"/>
+<polyline points="1550,480 1550,575" fill="none" stroke="#f1f1f1" stroke-width="2.2" marker-end="url(#w)"/>
+<circle cx="1585" cy="435" r="6" fill="#f1f1f1"/>
+<circle cx="1605" cy="455" r="6" fill="#f1f1f1"/>
+<circle cx="1500" cy="445" r="6" fill="#f1f1f1"/>
+<circle cx="1520" cy="520" r="6" fill="#f1f1f1"/>
+<circle cx="1595" cy="530" r="6" fill="#f1f1f1"/>
+<circle cx="1485" cy="505" r="6" fill="#f1f1f1"/>
+<text x="1680" y="465.0" font-size="22" fill="#f1f1f1" text-anchor="start" font-weight="bold">Pinecone DB</text>
+<text x="1680" y="495.0" font-size="16" fill="#f1f1f1" text-anchor="start" font-weight="normal">stored vectors</text>
+<text x="1680" y="516.6" font-size="16" fill="#f1f1f1" text-anchor="start" font-weight="normal">(namespace per</text>
+<text x="1680" y="538.2" font-size="16" fill="#f1f1f1" text-anchor="start" font-weight="normal">business unit)</text>
+<line x1="30" y1="385" x2="1360" y2="385" stroke="#777" stroke-width="2" stroke-dasharray="12 10"/>
+<text x="40" y="440.0" font-size="28" fill="#ffd166" text-anchor="start" font-weight="bold">FLOW 2 : ASK A QUESTION</text>
+<text x="40" y="472.0" font-size="19" fill="#ffd166" text-anchor="start" font-weight="normal">Runs on EVERY question. Pinecone is only searched, nothing is added to it</text>
+<rect x="40" y="760" width="300" height="160" rx="8" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<path d="M40,800 H340 M110,760 V920" stroke="#f1f1f1" stroke-width="2"/>
+<text x="75" y="787.0" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Chat</text>
+<rect x="125" y="872" width="160" height="34" rx="8" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<rect x="295" y="872" width="34" height="34" rx="8" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="312.0" y="895.65" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">↑</text>
+<rect x="40" y="560" width="300" height="90" rx="45" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="190.0" y="598.8249999999999" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">"How many workers are</text>
+<text x="190.0" y="624.4749999999999" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">working in our business?"</text>
+<polyline points="190,760 190,652" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="205" y="712.0" font-size="18" fill="#ffd166" text-anchor="start" font-weight="normal">① send</text>
+<polyline points="340,605 500,700" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<ellipse cx="550" cy="750" rx="125" ry="70" fill="none" stroke="#ffd166" stroke-width="2.4"/>
+<text x="550" y="731.0" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Backend /chat</text>
+<text x="550" y="756.65" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">check admin +</text>
+<text x="550" y="782.3" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">validate</text>
+<polyline points="600,685 600,520 1444,520" fill="none" stroke="#8ecbff" stroke-width="2.2" marker-end="url(#b)"/>
+<text x="1010" y="505.0" font-size="18" fill="#8ecbff" text-anchor="middle" font-weight="normal">②A  search with the question (meaning match)</text>
+<polyline points="1480,568 1480,625 1090,625 1090,668" fill="none" stroke="#8ecbff" stroke-width="2.2" marker-end="url(#b)"/>
+<text x="1285" y="612.0" font-size="18" fill="#8ecbff" text-anchor="middle" font-weight="normal">top 6 matching chunks</text>
+<polyline points="550,820 550,908" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="565" y="870.0" font-size="18" fill="#ffd166" text-anchor="start" font-weight="normal">②B</text>
+<rect x="430" y="910" width="240" height="70" rx="8" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="550.0" y="938.8249999999999" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Keyword :- "worker"</text>
+<text x="550.0" y="964.4749999999999" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">pick the module</text>
+<polyline points="670,945 738,945" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<rect x="740" y="910" width="200" height="70" rx="35" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="840.0" y="938.8249999999999" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">PostgreSQL</text>
+<text x="840.0" y="964.4749999999999" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">(via Prisma)</text>
+<polyline points="840,910 840,780 938,750" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="825" y="840.0" font-size="17" fill="#ffd166" text-anchor="end" font-weight="normal">LIVE data</text>
+<text x="825" y="862.95" font-size="17" fill="#ffd166" text-anchor="end" font-weight="normal">(exact, latest)</text>
+<rect x="940" y="670" width="300" height="150" rx="12" fill="none" stroke="#ffd166" stroke-width="2.4"/>
+<text x="1090.0" y="700.35" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">PROMPT</text>
+<text x="1090.0" y="726.0" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">rules + last 6 messages</text>
+<text x="1090.0" y="751.65" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">+ live DB data</text>
+<text x="1090.0" y="777.3000000000001" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">+ Pinecone chunks</text>
+<text x="1090.0" y="802.95" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">+ question</text>
+<polyline points="675,750 938,720" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="800" y="718.0" font-size="18" fill="#ffd166" text-anchor="middle" font-weight="normal">③ build</text>
+<polyline points="1240,745 1428,745" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="1335" y="732.0" font-size="18" fill="#ffd166" text-anchor="middle" font-weight="normal">④ request</text>
+<ellipse cx="1530" cy="745" rx="100" ry="52" fill="none" stroke="#ffd166" stroke-width="2.4"/>
+<text x="1530" y="752.0" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">Gemini</text>
+<polyline points="1530,797 1530,1060 390,1060 390,790 430,775" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="1100" y="1045.0" font-size="18" fill="#ffd166" text-anchor="middle" font-weight="normal">⑤ response (JSON: answer, metrics, follow-ups)</text>
+<polyline points="465,801 342,845" fill="none" stroke="#ffd166" stroke-width="2.2" marker-end="url(#y)"/>
+<text x="400" y="945.0" font-size="1" fill="#f1f1f1" text-anchor="middle" font-weight="normal"></text>
+<text x="40" y="955.0" font-size="18" fill="#ffd166" text-anchor="start" font-weight="normal">⑦ Backend sends answer</text>
+<text x="40" y="979.3" font-size="18" fill="#ffd166" text-anchor="start" font-weight="normal">+ source cards to Chat</text>
+<polyline points="652,707 758,640" fill="none" stroke="#f1f1f1" stroke-width="2.2" marker-end="url(#w)"/>
+<rect x="760" y="595" width="230" height="60" rx="30" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="875.0" y="631.65" font-size="19" fill="#f1f1f1" text-anchor="middle" font-weight="normal">PostgreSQL</text>
+<text x="668" y="622.0" font-size="17" fill="#f1f1f1" text-anchor="start" font-weight="normal">⑥ save</text>
+<text x="668" y="644.95" font-size="17" fill="#f1f1f1" text-anchor="start" font-weight="normal">chat</text>
+<rect x="40" y="1105" width="1820" height="95" rx="12" fill="none" stroke="#f1f1f1" stroke-width="2.4"/>
+<text x="70" y="1142.0" font-size="21" fill="#7ee2a8" text-anchor="start" font-weight="bold">Remember:</text>
+<text x="200" y="1142.0" font-size="20" fill="#f1f1f1" text-anchor="start" font-weight="normal">Sync = WRITE to Pinecone (only on button click).     Question = READ from Pinecone + READ live data from PostgreSQL.</text>
+<text x="200" y="1178.0" font-size="20" fill="#f1f1f1" text-anchor="start" font-weight="normal">Gemini never talks to the databases. Backend collects the data, builds the prompt, and sends it to Gemini.</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTo3N2U1MTdiMi1jMGU4LTRhYzEtYTU4ZS0zMTdhN2ZhM2ViZWEAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaEMuVL7gYj1NNpF+iIGBVIoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDo0NWZhZjI1YS1lMDBmLTQ0ZjItYmU3Yi0zZjJkZGI2ZDc3NWNscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNozpbEocFSRnQ4e975yZi9QQAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggsrd6CHskpG7lU75aVH7Hch7O+Rvs3QfZqrYr3qHm64qkZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaAYklNVYUMcwkcO4dGRUBekAAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIAbEZ3R2HpwsF6svci99uu+nNV3jvZ+7sLauyjoINodtZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTKvZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOjc3ZTUxN2IyLWMwZTgtNGFjMS1hNThlLTMxN2E3ZmEzZWJlYS9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmQ0NmVmZDU2LTgzMDAtNDU0NS1iOTk3LTFkNmEyZjMyMThlY3JjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCCyt3oIeySkbuVTvlpUfsdyHs75G+zdB9mqtiveoebriqJjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFggz3bpUXdWBV7PUT+2U+P+8uDOI0R1WcjxA7uV1IJByjKiY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggiR5HFQAdeqr/vds+SNr89MN6vOlpHaPX7/wUipNKqRp0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQKjifKmHs94oAtzxhAkp8nmGV92OvE8Rd3OB4+VR+cPA9k9rlRWfLzTBD5oEZoQYrHHkNrtNtD5F9hn4pWvbvP8=</c2pa:manifest></metadata></svg>
